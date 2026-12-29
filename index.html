@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كتالوج B2B | لايت ثيرم & لايت تك</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1a6fb5;
+      --accent: #16a34a;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    h1 { margin: 0; font-size: 1.2rem; }
+    .subtitle { font-size: 0.8rem; opacity: 0.85; margin-top: 2px; }
+    .discount-box {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .discount-box select {
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    .container { max-width: 1100px; margin: 16px auto; padding: 0 12px; }
+    .controls {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .type-filter {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .table-wrap {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .badge.insulated { background: #fef3c7; color: #92400e; }
+    .price-list { color: var(--muted); text-decoration: line-through; font-size: 0.8rem; display: block; }
+    .price-net { font-weight: 700; color: var(--primary); }
+    .qty-control { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .qty-input {
+      width: 50px;
+      text-align: center;
+      padding: 4px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      background: #fff;
+      border-top: 2px solid var(--primary);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+      z-index: 30;
+    }
+    .cart-info { font-size: 0.95rem; font-weight: 600; }
+    .cart-total { color: var(--primary); font-size: 1.1rem; font-weight: 800; }
+    .whatsapp-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .whatsapp-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>لايت ثيرم & لايت تك — بوابة الطلب السريع (B2B)</h1>
+      <div class="subtitle">قائمة أسعار 1/6/2026 | الجنيه المصري</div>
+    </div>
+    <div class="discount-box">
+      <span>شريحة خصم العميل:</span>
+      <select id="discountSelect" onchange="render()">
+        <option value="0">سعر القائمة (0%)</option>
+        <option value="15">سباك / فني (15%)</option>
+        <option value="25" selected>مكتب تشطيب (25%)</option>
+        <option value="35">تاجر جملة (35%)</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setBrand('لايت ثيرم', this)">لايت ثيرم (تغذية)</button>
+      <button class="tab-btn" onclick="setBrand('لايت تك', this)">لايت تك (صرف)</button>
+    </div>
+    <input type="text" id="searchInput" class="search-input" placeholder="ابحث بالاسم، الكود، أو المقاس (مثال: كوع، 110، 25)..." oninput="render()" />
+    <select id="typeFilter" class="type-filter" onchange="render()">
+      <option value="all">كل الأنواع</option>
+      <option value="عادي">عادي</option>
+      <option value="معزول">معزول</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>الكود</th>
+          <th>الصنف</th>
+          <th>النوع / المواصفة</th>
+          <th>المقاس</th>
+          <th>السعر</th>
+          <th>الكمية (طلب سريع)</th>
+        </tr>
+      </thead>
+      <tbody id="productBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="cart-bar">
+  <div class="cart-info">
+    عدد الأصناف: <span id="cartCount">0</span> | الإجمالي الصافي: <span class="cart-total" id="cartTotal">0.00 ج</span>
+  </div>
+  <button class="whatsapp-btn" id="waBtn" onclick="sendWhatsApp()" disabled>إرسال الطلب عبر واتساب</button>
+</div>
+
+<script>
+  const products = [
+    // لايت ثيرم - مواسير
+    { code: "LT-P16-32", brand: "لايت ثيرم", name: "مواسير PN16", type: "عادي", size: "32 مم", price: 77.00, unit: "متر" },
+    { code: "LT-P16-50", brand: "لايت ثيرم", name: "مواسير PN16", type: "عادي", size: "50 مم", price: 199.00, unit: "متر" },
+    { code: "LT-P16-63", brand: "لايت ثيرم", name: "مواسير PN16", type: "عادي", size: "63 مم", price: 299.00, unit: "متر" },
+    { code: "LT-P20-20", brand: "لايت ثيرم", name: "مواسير PN20", type: "عادي", size: "20 مم", price: 49.00, unit: "متر" },
+    { code: "LT-P20-25", brand: "لايت ثيرم", name: "مواسير PN20", type: "عادي", size: "25 مم", price: 67.90, unit: "متر" },
+    { code: "LT-P20-32", brand: "لايت ثيرم", name: "مواسير PN20", type: "عادي", size: "32 مم", price: 89.00, unit: "متر" },
+    { code: "LT-PI-20", brand: "لايت ثيرم", name: "مواسير معزول", type: "معزول", size: "20 مم", price: 55.00, unit: "متر" },
+    { code: "LT-PI-25", brand: "لايت ثيرم", name: "مواسير معزول", type: "معزول", size: "25 مم", price: 63.00, unit: "متر" },
+    { code: "LT-PI-32", brand: "لايت ثيرم", name: "مواسير معزول", type: "معزول", size: "32 مم", price: 83.00, unit: "متر" },
+    // لايت ثيرم - وصلات لحام
+    { code: "LT-E90-20", brand: "لايت ثيرم", name: "كوع لحام 90", type: "عادي", size: "20 مم", price: 12.90, unit: "قطعة" },
+    { code: "LT-E90-25", brand: "لايت ثيرم", name: "كوع لحام 90", type: "عادي", size: "25 مم", price: 19.00, unit: "قطعة" },
+    { code: "LT-E90-32", brand: "لايت ثيرم", name: "كوع لحام 90", type: "عادي", size: "32 مم", price: 33.00, unit: "قطعة" },
+    { code: "LT-E90I-20", brand: "لايت ثيرم", name: "كوع لحام 90", type: "معزول", size: "20 مم", price: 16.00, unit: "قطعة" },
+    { code: "LT-E90I-25", brand: "لايت ثيرم", name: "كوع لحام 90", type: "معزول", size: "25 مم", price: 19.00, unit: "قطعة" },
+    { code: "LT-E90I-32", brand: "لايت ثيرم", name: "كوع لحام 90", type: "معزول", size: "32 مم", price: 39.00, unit: "قطعة" },
+    { code: "LT-T90-20", brand: "لايت ثيرم", name: "مشترك لحام 90", type: "عادي", size: "20 مم", price: 15.90, unit: "قطعة" },
+    { code: "LT-T90-25", brand: "لايت ثيرم", name: "مشترك لحام 90", type: "عادي", size: "25 مم", price: 23.90, unit: "قطعة" },
+    { code: "LT-T90I-25", brand: "لايت ثيرم", name: "مشترك لحام 90", type: "معزول", size: "25 مم", price: 29.00, unit: "قطعة" },
+    { code: "LT-SC-20", brand: "لايت ثيرم", name: "جلبة لحام", type: "عادي", size: "20 مم", price: 13.50, unit: "قطعة" },
+    { code: "LT-SC-25", brand: "لايت ثيرم", name: "جلبة لحام", type: "عادي", size: "25 مم", price: 17.90, unit: "قطعة" },
+    { code: "LT-CV-20", brand: "لايت ثيرم", name: "محبس دفن", type: "عادي", size: "20 مم", price: 467.00, unit: "قطعة" },
+    { code: "LT-CV-25", brand: "لايت ثيرم", name: "محبس دفن", type: "عادي", size: "25 مم", price: 489.00, unit: "قطعة" },
+    { code: "LT-CV-32", brand: "لايت ثيرم", name: "محبس دفن", type: "عادي", size: "32 مم", price: 590.00, unit: "قطعة" },
+    { code: "LT-EF-2020", brand: "لايت ثيرم", name: "كوع بسن داخلي", type: "عادي", size: "20×20", price: 89.00, unit: "قطعة" },
+    { code: "LT-EF-2520", brand: "لايت ثيرم", name: "كوع بسن داخلي", type: "عادي", size: "25×20", price: 93.00, unit: "قطعة" },
+    { code: "LT-EFI-2020", brand: "لايت ثيرم", name: "كوع بسن داخلي", type: "معزول", size: "20×20", price: 93.00, unit: "قطعة" },
+    { code: "LT-UV-25", brand: "لايت ثيرم", name: "محبس اتنين لاكور", type: "عادي", size: "25 مم", price: 706.20, unit: "قطعة" },
+    // لايت تك - صرف
+    { code: "LK-P-110-3", brand: "لايت تك", name: "مواسير صرف (سمك 3 مم)", type: "عادي", size: "110 مم", price: 239.00, unit: "متر" },
+    { code: "LK-P-110-4", brand: "لايت تك", name: "مواسير صرف (سمك 4 مم)", type: "عادي", size: "110 مم", price: 299.00, unit: "متر" },
+    { code: "LK-P-160-4", brand: "لايت تك", name: "مواسير صرف (سمك 4 مم)", type: "عادي", size: "160 مم", price: 449.00, unit: "متر" },
+    { code: "LK-E90-75", brand: "لايت تك", name: "كوع عادة 90", type: "عادي", size: "75 مم", price: 89.00, unit: "قطعة" },
+    { code: "LK-E90-110", brand: "لايت تك", name: "كوع عادة 90", type: "عادي", size: "110 مم", price: 149.00, unit: "قطعة" },
+    { code: "LK-E45-110", brand: "لايت تك", name: "كوع مفتوح 45", type: "عادي", size: "110 مم", price: 139.00, unit: "قطعة" },
+    { code: "LK-T90-110", brand: "لايت تك", name: "مشترك عادة 90", type: "عادي", size: "110 مم", price: 239.00, unit: "قطعة" },
+    { code: "LK-TD-110", brand: "لايت تك", name: "مشترك باب 90", type: "عادي", size: "110 مم", price: 279.00, unit: "قطعة" },
+    { code: "LK-SIP-110", brand: "لايت تك", name: "سيفون 110", type: "عادي", size: "110 مم", price: 279.00, unit: "قطعة" },
+    { code: "LK-FD10-6075", brand: "لايت تك", name: "بيبة 10 سم", type: "عادي", size: "60×75 مم", price: 199.00, unit: "قطعة" }
+  ];
+
+  let currentBrand = "لايت ثيرم";
+  const cart = {};
+
+  function setBrand(brand, btn) {
+    currentBrand = brand;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+
+  function updateQty(code, val) {
+    const qty = Math.max(0, parseInt(val) || 0);
+    if (qty === 0) delete cart[code];
+    else cart[code] = qty;
+    render();
+  }
+
+  function render() {
+    const search = document.getElementById('searchInput').value.trim().toLowerCase();
+    const typeFilter = document.getElementById('typeFilter').value;
+    const discount = parseFloat(document.getElementById('discountSelect').value) / 100;
+    const tbody = document.getElementById('productBody');
+    tbody.innerHTML = '';
+
+    products
+      .filter(p => p.brand === currentBrand)
+      .filter(p => typeFilter === 'all' || p.type === typeFilter)
+      .filter(p => !search || p.name.toLowerCase().includes(search) || p.code.toLowerCase().includes(search) || p.size.toLowerCase().includes(search))
+      .forEach(p => {
+        const net = p.price * (1 - discount);
+        const qty = cart[p.code] || 0;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><code>${p.code}</code></td>
+          <td><strong>${p.name}</strong></td>
+          <td><span class="badge ${p.type === 'معزول' ? 'insulated' : ''}">${p.type}</span></td>
+          <td>${p.size}</td>
+          <td>
+            ${discount > 0 ? `<span class="price-list">${p.price.toFixed(2)} ج</span>` : ''}
+            <span class="price-net">${net.toFixed(2)} ج</span> / ${p.unit}
+          </td>
+          <td>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateQty('${p.code}', ${qty - 1})">-</button>
+              <input class="qty-input" type="number" min="0" value="${qty}" onchange="updateQty('${p.code}', this.value)" />
+              <button class="qty-btn" onclick="updateQty('${p.code}', ${qty + 1})">+</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+    // Update Cart Bar
+    let count = 0;
+    let total = 0;
+    for (const [code, qty] of Object.entries(cart)) {
+      const item = products.find(x => x.code === code);
+      if (item) {
+        count += 1;
+        total += item.price * (1 - discount) * qty;
+      }
+    }
+    document.getElementById('cartCount').innerText = count;
+    document.getElementById('cartTotal').innerText = total.toFixed(2) + ' ج';
+    document.getElementById('waBtn').disabled = count === 0;
+  }
+
+  function sendWhatsApp() {
+    const discountPct = parseFloat(document.getElementById('discountSelect').value);
+    const discount = discountPct / 100;
+    let text = `*طلبية B2B جديدة - لايت ثيرم / لايت تك*\n`;
+    text += `شريحة الخصم: ${discountPct}%\n`;
+    text += `------------------\n`;
+    let total = 0;
+    for (const [code, qty] of Object.entries(cart)) {
+      const p = products.find(x => x.code === code);
+      const net = p.price * (1 - discount);
+      const lineTotal = net * qty;
+      total += lineTotal;
+      text += `• ${p.name} (${p.size} - ${p.type}) × ${qty} ${p.unit} = ${lineTotal.toFixed(2)} ج\n`;
+    }
+    text += `------------------\n`;
+    text += `*الإجمالي الصافي: ${total.toFixed(2)} جنيه مصري*`;
+
+    const phone = "201000000000"; // استبدل الرقم برقم المبيعات
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+  }
+
+  render();
+</script>
+</body>
+</html>
